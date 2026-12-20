@@ -1,6 +1,6 @@
 # k-schema-graphql
 
-K0385 · 图查询类型定义 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0385 · 图查询类型定义 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 GraphQL SDL 类型定义解析器 (type Name { field: Type! })，支持标量/自定义引用类型、非空标记 ! 并检测未解析类型引用。
 
@@ -11,7 +11,7 @@ GraphQL SDL 类型定义解析器 (type Name { field: Type! })，支持标量/�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_graphql;`：
 
 ```sh
-k add kense-labs/k-schema-graphql --version "^0.1.0"
+k add kense-labs/k-schema-graphql --version "^0.1.1"
 k lock
 k audit
 ```
