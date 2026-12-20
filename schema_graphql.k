@@ -1,7 +1,7 @@
 namespace schema_graphql;
 
 import std;
-import .internal.core;
+import .internal.schema_graphql_core;
 
 struct GqlField {
     owner:    u8[..23] = "",
@@ -25,7 +25,7 @@ fn graphql_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn type_known(s: GqlSchema&, tname: const u8[:]) -> bool {
-    if core::is_builtin_scalar(tname) {
+    if schema_graphql_core::is_builtin_scalar(tname) {
         return true;
     }
     for i in s.type_count {
@@ -66,7 +66,7 @@ fn parse_schema(sdl: const u8[:], out: GqlSchema&) -> i64 {
             if !ok { return 1; }
             let fname = trim(fn_raw);
             let ftype_full = trim(ft_raw);
-            let base_t, req = core::strip_nonnull(ftype_full);
+            let base_t, req = schema_graphql_core::strip_nonnull(ftype_full);
             if fname.len == 0 || fname.len > 23 || base_t.len == 0 || base_t.len > 23 || next.field_count >= 16 {
                 return 3;
             }

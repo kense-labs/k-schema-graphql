@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_graphql_core;
 
 import std;
 
