@@ -1,0 +1,8 @@
+{
+  "scope": "GraphQL SDL 类型定义解析器 (type Name { field: Type! })，支持标量/自定义引用类型、非空标记 ! 并检测未解析类型引用。",
+  "domain": "覆盖标量类型、已定义自定义类型、未解析类型引用、重复字段与缺失花括号共 32 组样本。",
+  "mutant": [
+    "if !resolved {",
+    "if !resolved && false {"
+  ]
+}
