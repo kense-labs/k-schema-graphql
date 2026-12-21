@@ -1,15 +1,18 @@
-# 图查询类型定义接口草案
+# API Reference (`schema_graphql`)
 
-建议导入名为 `schema_graphql`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `schema_graphql`
 
-```text
-parse_schema(input, options) -> Result
-graphql_diagnostic(error) -> Diagnostic
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 契约定义及目标配置，首个夹具使用「为图查询类型定义构造最小有效契约定义及目标配置，调用 parse_schema。对照组覆盖嵌套引用和可选字段」 |
-| 成功 | 返回类型模型或生成文件，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。未解析引用需报告来源 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct GqlField { owner: u8[..23] = "", name: u8[..23] = "", ftype: u8[..23] = "", required: bool = false }`
+- `struct GqlSchema { types: u8[..23][8] = [""; 8], type_count: i64 = 0, fields: GqlField[16] = [GqlField { .. }; 16], field_count: i64 = 0 }`
+
+## Functions
+
+- `graphql_diagnostic(rc: i64) -> const u8[:]` — Maps a numeric error code to its diagnostic message.
+- `type_known(s: GqlSchema&, tname: const u8[:]) -> bool` — Returns `true` if `tname` is a built-in scalar or declared type in `s`.
+- `parse_schema(sdl: const u8[:], out: GqlSchema&) -> i64` — Parses a GraphQL SDL document into `out` (`0` on success).
+- `has_type(s: const GqlSchema&, name: const u8[:]) -> bool` — Returns `true` if `name` is declared in `s`.
+- `find_field(s: const GqlSchema&, owner: const u8[:], name: const u8[:]) -> i64` — Returns the index of `owner.name`, or `-1`.
+- `fields_of_type(s: const GqlSchema&, owner: const u8[:]) -> i64` — Returns the number of fields belonging to `owner`.
+- `is_required_field(s: const GqlSchema&, owner: const u8[:], name: const u8[:]) -> bool` — Returns `true` if `owner.name` is non-null (`!`).

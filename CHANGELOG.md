@@ -2,6 +2,12 @@
 
 All notable changes to `k-schema-graphql` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `has_type`, `find_field`, `fields_of_type`, and `is_required_field` to `schema_graphql`.
+- Expanded `tests/e2e.k` and `verification/model.k` to cover the new APIs.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

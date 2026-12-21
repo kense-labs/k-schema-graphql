@@ -87,3 +87,31 @@ fn parse_schema(sdl: const u8[:], out: GqlSchema&) -> i64 {
     out = next;
     return 0;
 }
+
+inline fn has_type(s: const GqlSchema&, name: const u8[:]) -> bool {
+    for i in s.type_count {
+        if s.types[i][..] == name { return true; }
+    }
+    return false;
+}
+
+inline fn find_field(s: const GqlSchema&, owner: const u8[:], name: const u8[:]) -> i64 {
+    for i in s.field_count {
+        if s.fields[i].owner[..] == owner && s.fields[i].name[..] == name { return i; }
+    }
+    return -1;
+}
+
+inline fn fields_of_type(s: const GqlSchema&, owner: const u8[:]) -> i64 {
+    var n: i64 = 0;
+    for i in s.field_count {
+        if s.fields[i].owner[..] == owner { n += 1; }
+    }
+    return n;
+}
+
+inline fn is_required_field(s: const GqlSchema&, owner: const u8[:], name: const u8[:]) -> bool {
+    let idx = find_field(s, owner, name);
+    if idx < 0 { return false; }
+    return s.fields[idx].required;
+}

@@ -21,7 +21,7 @@ GraphQL SDL 类型定义解析器 (type Name { field: Type! })，支持标量/�
 Install via the K package manager (`k >= 0.8.5`) with SemVer range resolution:
 
 ```sh
-k add kense-labs/k-schema-graphql --version "^0.1.3"
+k add kense-labs/k-schema-graphql --version "^0.2.0"
 k lock
 k audit
 ```

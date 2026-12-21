@@ -36,4 +36,7 @@ fn main() {
             }
         }
     }
+    var qs = schema_graphql::GqlSchema { .. };
+    let qok = schema_graphql::parse_schema("type User {\n  id: ID!\n  name: String\n}\ntype Query {\n  me: User\n}", qs) == 0;
+    law(idx, true, qok && schema_graphql::has_type(qs, "User"), schema_graphql::fields_of_type(qs, "User") == 2 && schema_graphql::is_required_field(qs, "User", "id") && !schema_graphql::is_required_field(qs, "User", "name"));
 }
