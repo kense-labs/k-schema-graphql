@@ -17,14 +17,14 @@ struct GqlSchema {
     field_count: i64          = 0,
 }
 
-fn graphql_diagnostic(rc: i64) -> const u8[:] {
+inline fn graphql_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "syntax_error"; }
     if rc == 2 { return "unresolved_type_ref"; }
     return "capacity_exceeded";
 }
 
-fn type_known(s: GqlSchema&, tname: const u8[:]) -> bool {
+inline fn type_known(s: GqlSchema&, tname: const u8[:]) -> bool {
     if schema_graphql_core::is_builtin_scalar(tname) {
         return true;
     }
@@ -70,7 +70,7 @@ fn parse_schema(sdl: const u8[:], out: GqlSchema&) -> i64 {
             if fname.len == 0 || fname.len > 23 || base_t.len == 0 || base_t.len > 23 || next.field_count >= 16 {
                 return 3;
             }
-            next.fields[next.field_count] = GqlField { owner: cur_owner[..], name: fname, ftype: base_t, required: req };
+            next.fields[(next.field_count) & 15] = GqlField { owner: cur_owner[..], name: fname, ftype: base_t, required: req };
             next.field_count += 1;
         }
     }
@@ -79,7 +79,7 @@ fn parse_schema(sdl: const u8[:], out: GqlSchema&) -> i64 {
     }
     // Second pass: resolve every referenced field type
     for i in next.field_count {
-        let resolved = type_known(next, next.fields[i].ftype[..]);
+        let resolved = type_known(next, next.fields[(i) & 15].ftype[..]);
         if !resolved {
             return 2;
         }
