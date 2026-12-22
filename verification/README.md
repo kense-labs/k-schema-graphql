@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `04c450232f882dc83baed14d419480b85fd92b96`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `013a645ede1fe3301a55974989506563d7ecbb43`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为GraphQL SDL 类型定义解析器 (type Name { field: Type! })，支持标量/自定义引用类型、非空标记 ! 并检测未解析类型引用。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 5 个，为假的有 11 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 6 个，为假的有 11 个。
 - 输入边界为覆盖标量类型、已定义自定义类型、未解析类型引用、重复字段与缺失花括号共 32 组样本。
-- 契约文件 SHA-256 为 `1cd8f491be04e31c56669b3ba05c0f825c629a3cc5561b281c808ad14f952985`。
+- 契约文件 SHA-256 为 `3e299c38a1c8a58b2c77f0f325489a961c2e2154bd84879234298e3971a11c93`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
